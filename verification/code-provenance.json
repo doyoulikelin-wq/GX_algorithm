@@ -1,13 +1,20 @@
 {
   "schema": "gx-deployed-code-provenance-0.1",
-  "source_release_id": "20261110-v2",
+  "source_release_id": "20261204-v21",
   "same_bytes_as_deployed_application": true,
   "files": {
+    "src/bazi_universal_120_v2.py": "de8a6f7cd9f69e0d8d0342ae3adbba214e333ceff7b131e96e0fa165f1a02c91",
     "src/catalog_builder.py": "99142cb7b39ef98e60a1ab88c3d235d66615f4023ab4a8d9b9b855a3cc9587b0",
     "src/catalog_queries.py": "d0e69adf59dafe512469de8f76a7c50b8ffac14e3cac5ffa116f47fb3827f086",
     "src/engine_adapter.py": "bbbb5f2cc98e1a6e6bcb752e18d5d63c99e160a264cab9c4437e60fd1b5f9cf3",
-    "src/pipeline.py": "e34ef8f8840249b0a26eeefd1cea0ecd350c6407583ad560ff316e9581371eec",
-    "src/server_cli.py": "a1880298f61cba49e240208be5e59be0b54c1894383b5e96e1169b4140592e33"
+    "src/pipeline.py": "ef2f30073209a0f06a22b9117ff74171c4fce7b00e33b1f3449826ce475fda39",
+    "src/server_cli.py": "02a7977a6a8edaa72038fd00706de09b0db9a8db246e925cfdd3571ee1a99bd7",
+    "src/universal_backend.py": "8f23d953a6ec1c5c3c7ac8a9575a24516d49293619599c19998176bd0adf6d09"
   },
-  "native_runtime_reimplemented": false
+  "native_runtime_reimplemented": false,
+  "default_algorithm": "GX-120-TOPK-V2.1",
+  "specification_sha256": "37d76539545643eb5ad1710f05383eb205a265137c1b0ac375fdbb352767cb83",
+  "gateway_sha256": "d004647df5bcf337d062f055d04d95e09e0c31eda88a673162e231598f9d3062",
+  "release_lock_sha256": "c11b5779349a6139e6cfa3a28f2329116b91d04e77dbaa48f181ef5963d4a430",
+  "private_source_packet_sha256": "ed8bf2d331f1d3ea559b0b3bd92ca0004e944f41ae4ffd65cf3dc375f3233160"
 }

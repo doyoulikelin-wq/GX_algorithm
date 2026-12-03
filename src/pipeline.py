@@ -6,6 +6,7 @@ import json
 import sys
 
 import catalog_queries as catalog
+import universal_backend
 from engine_adapter import run_native, load_json, MAX_INPUT_BYTES
 
 VERSION = 'bazi-evidence-chain-0.2'
@@ -210,7 +211,7 @@ def evidence_contexts(database, native):
     return contexts
 
 
-def analyze(request, release, database, lock, metadata):
+def analyze_legacy(request, release, database, lock, metadata):
     if not isinstance(request, dict) or not isinstance(request.get('samples', []), list) or len(request.get('samples', [])) > 32:
         raise ValueError('request must be an object with at most 32 samples')
     engine = run_native(request, release / 'runtime', timeout=90)
@@ -242,19 +243,24 @@ def analyze(request, release, database, lock, metadata):
     return base
 
 
+def analyze(request, release, database, lock, metadata):
+    return universal_backend.analyze(request, release, lock, metadata)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--release', required=True, type=Path)
     parser.add_argument('--db', required=True, type=Path)
     sub = parser.add_subparsers(dest='action', required=True)
-    sub.add_parser('analyze').add_argument('request')
+    for action in ('analyze', 'legacy-analyze'):
+        sub.add_parser(action).add_argument('request')
     sub.add_parser('search').add_argument('query')
     sub.add_parser('passage').add_argument('passage_id')
     sub.add_parser('stats')
     args = parser.parse_args()
     try:
         lock, metadata = verify_release(args.release, args.db)
-        if args.action == 'analyze':
+        if args.action in ('analyze', 'legacy-analyze'):
             if args.request == '-':
                 raw = sys.stdin.buffer.read(MAX_INPUT_BYTES + 1)
             else:
@@ -265,7 +271,8 @@ def main():
             except (ValueError, UnicodeError, RecursionError) as exc:
                 result = {'status': 'invalid_input', 'reason': str(exc)}
             else:
-                result = analyze(request, args.release, args.db, lock, metadata)
+                compute = analyze if args.action == 'analyze' else analyze_legacy
+                result = compute(request, args.release, args.db, lock, metadata)
         elif args.action == 'search':
             result = catalog.search_passages(args.db, args.query)
         elif args.action == 'passage':

@@ -1,0 +1,25 @@
+{
+  "id": "winter-wu-zi-topk-v1",
+  "research_scope": "winter_wu_zi_incremental_climate",
+  "context": {"day_stem": "戊", "month_branch": "子"},
+  "objectives": {"primary": "丙", "secondary": "甲"},
+  "ordering": "descending_lexicographic_unclipped_deltas",
+  "default_k": 3,
+  "cutoff_ties": "include_all_at_kth_seat",
+  "directions": {
+    "element_order": ["木", "火", "土", "金", "水"],
+    "representative": "best_single_action_per_element_under_same_order",
+    "projection": "sum_selected_deltas_over_sqrt_of_selected_element_count",
+    "empty_score": 0,
+    "evidence_type": "model_projection"
+  },
+  "source": {
+    "clause_id": "U013Q-WU-WI-P05",
+    "title": "穷通宝鉴评注",
+    "edition": "1937 年本",
+    "chapter": "卷三·冬戊",
+    "pdf_page": 149,
+    "page_image_sha256": "3d722f4c17488c42f6c6b08ca2121496b02f7e4611971bc77c4b1f0974d7b191",
+    "supports": "ordering_of_primary_and_secondary_stems"
+  }
+}

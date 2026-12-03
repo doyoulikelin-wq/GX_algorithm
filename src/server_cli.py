@@ -39,8 +39,8 @@ def audit(event):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
-    analyze = sub.add_parser('analyze')
-    analyze.add_argument('request', help='JSON file path, or - for stdin')
+    for action in ('analyze', 'legacy-analyze'):
+        sub.add_parser(action).add_argument('request', help='JSON file path, or - for stdin')
     search = sub.add_parser('search')
     search.add_argument('query')
     passage = sub.add_parser('passage')
@@ -56,7 +56,7 @@ def main():
     payload = b''
     action_args = [args.action]
     try:
-        if args.action == 'analyze':
+        if args.action in ('analyze', 'legacy-analyze'):
             if args.request == '-':
                 payload = sys.stdin.buffer.read(131073)
             else:
@@ -90,7 +90,7 @@ def main():
                IMAGE, 'python3', '-B', '/release/app/pipeline.py',
                '--release', '/release', '--db', '/catalog.sqlite', *action_args]
     started = time.monotonic()
-    audit_payload = payload if args.action == 'analyze' else json.dumps(
+    audit_payload = payload if args.action in ('analyze', 'legacy-analyze') else json.dumps(
         {'action': args.action, 'arguments': action_args[1:]}, ensure_ascii=False,
         sort_keys=True, separators=(',', ':')).encode()
     write_private(DATA / 'runs' / (request_id + '.request.json'), audit_payload)

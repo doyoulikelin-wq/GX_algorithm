@@ -1,21 +1,35 @@
 {
   "schema": "gx-publication-verification-0.1",
-  "checked_on": "2026-11-10",
+  "checked_on": "2026-12-04",
   "python": "3.13.5",
   "standalone_unit_tests": {
-    "run": 30,
-    "passed": 30,
+    "run": 52,
+    "passed": 52,
     "private_data_required": false,
-    "native_runtime_executed": false
+    "universal_algorithm_executed": true
   },
   "public_catalog_sha256": "1cbaddb7c1cc819a462b97b2697db931ee2baf3627968f982f56cd174fe5be8d",
   "public_rules_link_validation": "passed",
   "private_seed_roundtrip": "exact byte identity verified locally; ignored output retained outside version control",
   "documentation_relative_links": "passed",
-  "deployed_source_file_hashes": "5 of 5 match",
+  "deployed_source_file_hashes": "7 of 7 match, plus Blessed gateway and administrator launcher",
   "raw_materials_included": false,
   "runtime_archive_included": false,
   "credential_or_machine_address_included": false,
   "prior_integration_summary": "prior-server-summary.json",
-  "scope": "This report records publication checks; previous real runtime integration is reported separately."
+  "scope": "This report records publication checks; previous real runtime integration is reported separately.",
+  "gateway_tests_passed": 19,
+  "universal_verification": {
+    "release": "20261204-v21",
+    "cells_ranked": 120,
+    "ranked_actions_per_cell": 32,
+    "ranked_directions_per_cell": 32,
+    "specification_goldens": 8,
+    "source_locations_verified": 139,
+    "source_files_verified": 38,
+    "cells_with_direct_static_prior_support": 25,
+    "cells_with_context_only": 95,
+    "server_batch_distinct_observations": 32,
+    "server_batch_k": 32
+  }
 }

@@ -1,5 +1,7 @@
 # 运行与资料分离
 
+默认 `analyze` 使用 v2.1，接入示例和复算方法见[全域后端](UNIVERSAL.md)。以下索引与 v0.4.0 集成步骤用于维护既有资料及历史重放。
+
 ## 依赖和目录
 
 公共仓库维护索引、查询、证据适配和规则元数据；实际原文、全量 manifest、既有登记、上游运行包与数据库由运行环境持有。外部算核的身份固定在 [runtime-dependency.json](../rules/runtime-dependency.json)，需要原有授权才能获得。
@@ -70,7 +72,7 @@ python3 -B src/catalog_queries.py --db .local/catalog-v2.sqlite rule 'B-PRINT§1
 推荐已有服务器的审计入口：
 
 ```bash
-bazi-evidence analyze examples/B13_wu_relations_jiaji_candidate.json
+bazi-evidence legacy-analyze examples/B13_wu_relations_jiaji_candidate.json
 bazi-evidence stats
 ```
 

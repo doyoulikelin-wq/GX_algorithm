@@ -261,7 +261,7 @@ class EvidenceTests(unittest.TestCase):
         native['timeline'][0]['trace']['views'] = {'candidate': deepcopy(candidate)}
         before = deepcopy(native)
         with patch.object(pipeline, 'run_native', return_value={'status': 'computed', 'native': native}):
-            result = pipeline.analyze({'samples': [{}]}, self.root, self.database,
+            result = pipeline.analyze_legacy({'samples': [{}]}, self.root, self.database,
                                       {'catalog_sha256': 'fixture', 'seed_sha256': 'fixture'}, {'built_at': 'fixture'})
         self.assertEqual(native, before)
         self.assertEqual(result['native_result'], before)
